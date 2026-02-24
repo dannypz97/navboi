@@ -19,7 +19,7 @@ class Planner:
 
 class GeminiPlanner(Planner):
     def __init__(self, user_goal):
-        super().__init__()
+        super().__init__(user_goal)
         self.system_prompt = """
             You are an autonomous browser agent.
 

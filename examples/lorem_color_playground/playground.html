@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navboi Example - Playground</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            border-bottom: 2px solid #eee;
+            margin-bottom: 2rem;
+        }
+
+        nav a {
+            margin-right: 1rem;
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        .controls {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .content-box {
+            padding: 2rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Navboi Exploration</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="playground.html">Playground</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Playground</h2>
+        <div class="controls">
+            <div>
+                <label for="bg-color">Background Color:</label>
+                <select id="bg-color" onchange="updateStyles()">
+                    <option value="white">White</option>
+                    <option value="yellow">Yellow</option>
+                    <option value="lightblue">Light Blue</option>
+                    <option value="lightgreen">Light Green</option>
+                </select>
+            </div>
+            <div>
+                <label for="text-color">Text Color:</label>
+                <select id="text-color" onchange="updateStyles()">
+                    <option value="black">Black</option>
+                    <option value="darkblue">Dark Blue</option>
+                    <option value="red">Red</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="content-box" id="content">
+            <h3>About Navboi</h3>
+            <p>Navboi is an experimental agent-driven browser interaction framework. It uses LLMs to plan and execute
+                actions in a real browser environment via Playwright.</p>
+            <p>Currently, we are testing its ability to manipulate page state through dropdowns and capture the results.
+            </p>
+        </div>
+    </main>
+
+    <script>
+        function updateStyles() {
+            const bg = document.getElementById('bg-color').value;
+            const text = document.getElementById('text-color').value;
+            document.body.style.backgroundColor = bg;
+            document.body.style.color = text;
+        }
+    </script>
+</body>
+
+</html>
